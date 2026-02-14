@@ -227,9 +227,9 @@ class DataLoader
 
         // Remove unranked matches
         matches = filterUnrankedMatches( matches );
-        
+        //TODO: See if this can be reworked to allow extended breaks in-season without cratering a team's ranking. Results still fall off and a gap in results occures if a team takes a break.
         const [startTime,endTime] = findTimeWindow( matches, this.filterEndTime, this.filterWindow );
-        let graceperiod = 30 * 24 * 3600; // 1 month
+        let graceperiod = 30 * 24 * 3600; // 1 month --This is not really a grace period per say, but more of a hard delay in the decay function by 30 days before affecting results.
         this.rankingContext.setTimeWindow( startTime, endTime - graceperiod );
         matches = filterMatchesByTime( matches, startTime, endTime );
         
